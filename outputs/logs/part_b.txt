@@ -1,0 +1,59 @@
+class balance: 514 of 2400 churned (21.42%)
+recency_days missing: 76
+split rows train/val/test: 1440/480/480; churners 308/103/103
+
+=== Leakage experiment (RandomForest, validation)
+with leakage   : {'accuracy': 0.983, 'precision': 0.961, 'recall': 0.961, 'f1': 0.961}
+without leakage: {'accuracy': 0.823, 'precision': 0.625, 'recall': 0.437, 'f1': 0.514}
+
+=== Preprocessing (fit on training rows only)
+output columns: 31
+learned median age: 38.0
+scaler mean tenure: 22.65 vs full-data mean 22.46
+missing after transform: 0
+
+=== Baseline and simple models (validation)
+majority baseline: {'accuracy': 0.785, 'f1': 0.0}
+logistic regression: {'accuracy': 0.833, 'precision': 0.646, 'recall': 0.495, 'f1': 0.56}
+decision tree: train acc 1.000, val F1 0.459
+random forest: train acc 1.000, val F1 0.514
+depth | train_acc | val_f1
+    1 | 0.815     | 0.434
+    2 | 0.832     | 0.413
+    3 | 0.839     | 0.408
+    4 | 0.844     | 0.422
+    5 | 0.863     | 0.529
+    6 | 0.883     | 0.545
+    7 | 0.908     | 0.488
+    8 | 0.924     | 0.489
+    9 | 0.944     | 0.468
+   10 | 0.957     | 0.440
+
+=== GridSearchCV (StratifiedKFold 5, scoring f1, training rows only)
+logistic regression: combinations 5, fits 25, best {'clf__C': 100}, CV F1 0.507 (std 0.035)
+random forest: combinations 45, fits 225, best {'clf__max_depth': 8, 'clf__max_features': 5, 'clf__n_estimators': 100}, CV F1 0.439 (std 0.061)
+LR CV F1 per C: {0.01: np.float64(0.415), 0.1: np.float64(0.5), 1: np.float64(0.503), 10: np.float64(0.505), 100: np.float64(0.507)}
+
+=== Threshold by cost (validation)
+random forest: 0.10:76800, 0.15:63600, 0.20:55800, 0.25:54300, 0.30:53100, 0.35:58800, 0.40:58200, 0.45:66000, 0.50:75600, 0.55:89700, 0.60:100500, 0.65:107100, 0.70:109200, 0.75:118800, 0.80:122400, 0.85:122400, 0.90:123600
+  -> cheapest threshold 0.30, validation cost INR 53,100
+logistic regression: 0.10:65400, 0.15:61200, 0.20:56400, 0.25:60600, 0.30:61500, 0.35:62400, 0.40:63900, 0.45:66600, 0.50:72300, 0.55:75300, 0.60:79500, 0.65:80400, 0.70:85800, 0.75:88500, 0.80:91800, 0.85:98400, 0.90:109200
+  -> cheapest threshold 0.20, validation cost INR 56,400
+
+=== Test set (used once)
+no action cost INR 123,600; offer everybody INR 113,100
+random forest {'threshold': 0.3, 'tn': 310, 'fp': 67, 'fn': 29, 'tp': 74, 'accuracy': 0.8, 'precision': 0.525, 'recall': 0.718, 'f1': 0.607, 'cost': 54900}
+logistic regression {'threshold': 0.2, 'tn': 275, 'fp': 102, 'fn': 17, 'tp': 86, 'accuracy': 0.752, 'precision': 0.457, 'recall': 0.835, 'f1': 0.591, 'cost': 51000}
+selected: random forest (validation cost INR 53,100); test cost 44% of no-action
+
+=== Explanation
+RF top 5 importances:
+num__support_calls_90d    0.196
+num__recency_days         0.091
+num__tenure_months        0.082
+num__n_success_6m         0.079
+num__hd_hours_per_week    0.067
+LR coefficients: {'num__support_calls_90d': 1.07, 'num__tenure_months': -0.51, 'num__n_failed_6m': 0.21, 'num__recency_days': 0.27, 'cat__auto_renew_No': 0.29, 'cat__payment_mode_Cash': -0.2}
+
+reloaded model reproduces test probabilities exactly: True
+wrote outputs/churn_model.joblib and outputs/test_scores.csv (480 rows)

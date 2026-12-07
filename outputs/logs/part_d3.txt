@@ -1,0 +1,15 @@
+=== Pydantic behaviour
+urgency="3" -> 3 (int)
+{'urgency': 9} -> ValidationError: field=urgency, type=less_than_equal
+{'category': 'refund'} -> ValidationError: field=category, type=literal_error
+
+=== Extraction outcomes
+valid on first attempt: 118
+valid after one retry: 28
+valid after two retries: 0
+manual_review: 4 ['T0018', 'T0059', 'T0104', 'T0141']
+first-attempt failures: 32 -> {'invalid_json': 16, 'schema': 16} (of the invalid_json, 4 are unreadable '...' tickets)
+  invalid_json: 12 chatty prose + 4 unreadable; schema: 6 urgency out of range, 10 bad category
+  example prose reply: Sure! Here is the extracted record: {'subscriber_id': 'TP00139', 'category': 'plan_change'
+rate-limited responses recovered: 23
+valid records: 146 | wants_refund true: 31 | null subscriber_id: 75

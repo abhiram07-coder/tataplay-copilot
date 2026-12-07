@@ -1,0 +1,60 @@
+=== K-means sweep
+K | inertia | silhouette
+2 |   3728.2 | 0.420
+3 |   2813.0 | 0.346
+4 |   2193.9 | 0.340
+5 |   1781.1 | 0.343
+6 |   1502.5 | 0.344
+7 |   1292.8 | 0.364
+8 |   1191.4 | 0.336
+
+=== Profile for K=4
+            size  mean_tenure  mean_hours  mean_monthly_recharge  churn_rate       segment_name                                                                   action
+segment_id                                                                                                                                                              
+0            593       23.583       7.077                301.325       0.224    Budget Regulars   Push auto-renew and digital payment; keep price-sensitive offers small
+1            543       34.162      22.239                559.727       0.134     Loyal Mid-tier  Upsell HD or add-on packs matched to their viewing; low-touch otherwise
+2            480       34.202      33.639                942.323       0.106    Premium Bingers           Protect with priority support and early access to new channels
+3            784        6.316      14.851                513.508       0.328  At-Risk Newcomers              Onboarding call in the first 3 months plus auto-renew setup
+
+=== New subscriber (tenure 4, 15 h/week, INR 520)
+scaled: [-1.206 -0.323 -0.143] | distances: {0: np.float64(1.708), 1: np.float64(2.094), 2: np.float64(3.117), 3: np.float64(0.153)}
+nearest by hand: 3 (At-Risk Newcomers); kmeans.predict: 3
+
+=== Viewing correlations
+                        hours_watched_per_week  hd_hours_per_week  sports_hours_per_week  channels_watched
+hours_watched_per_week                   1.000              0.979                  0.947             0.938
+hd_hours_per_week                        0.979              1.000                  0.927             0.921
+sports_hours_per_week                    0.947              0.927                  1.000             0.891
+channels_watched                         0.938              0.921                  0.891             1.000
+pairs |r| > 0.9: [('hours_watched_per_week', 'hd_hours_per_week', np.float64(0.979)), ('hours_watched_per_week', 'sports_hours_per_week', np.float64(0.947)), ('hours_watched_per_week', 'channels_watched', np.float64(0.938)), ('hd_hours_per_week', 'sports_hours_per_week', np.float64(0.927)), ('hd_hours_per_week', 'channels_watched', np.float64(0.921))]
+
+=== Spend model: train 1508, test 378
+model | best alpha | CV R2 | test R2 | MAE | RMSE
+LinearRegression | - | 0.9941 | 0.9930 | 20.16 | 24.70
+Ridge | 0.01 | 0.9941 | 0.9930 | 20.16 | 24.70
+Lasso | 0.1 | 0.9941 | 0.9930 | 20.11 | 24.65
+Lasso coefficients: {'monthly_recharge_inr': 269.6, 'tenure_months': 0.0, 'hours_watched_per_week': -0.0, 'hd_hours_per_week': 30.98, 'sports_hours_per_week': 23.867, 'channels_watched': 0.0, 'support_calls_90d': -0.931}
+Lasso zero coefficients: ['tenure_months', 'hours_watched_per_week', 'channels_watched']
+
+=== Stability of the hours_watched_per_week coefficient (5 x 80% subsamples)
+LinearRegression: coefs [-5.73 -1.71 -4.84 -7.74 -4.73], std ddof=0 1.945, ddof=1 2.175
+Ridge(alpha=30): coefs [13.26 15.55 13.58 13.02 13.79], std ddof=0 0.896, ddof=1 1.001
+
+=== Revenue at risk: top 15 test subscribers
+subscriber_id  churn_probability  predicted_next_recharge_inr  revenue_at_risk_inr      segment_name  churned
+      TP00798           0.817617                       973.55               795.99   Premium Bingers        1
+      TP02346           0.727023                      1012.06               735.79   Premium Bingers        1
+      TP02228           0.582773                      1194.10               695.89   Premium Bingers        1
+      TP00923           0.531902                      1298.76               690.81   Premium Bingers        1
+      TP00986           0.704551                       908.66               640.20 At-Risk Newcomers        1
+      TP00453           0.575806                      1037.07               597.15 At-Risk Newcomers        1
+      TP00061           0.688686                       866.39               596.67 At-Risk Newcomers        1
+      TP01620           0.653276                       893.39               583.63 At-Risk Newcomers        1
+      TP00188           0.657227                       784.09               515.33    Loyal Mid-tier        1
+      TP02317           0.442878                      1116.04               494.27   Premium Bingers        1
+      TP01548           0.366243                      1320.75               483.72   Premium Bingers        0
+      TP01015           0.402137                      1195.13               480.61   Premium Bingers        0
+      TP00834           0.651290                       726.82               473.37 At-Risk Newcomers        1
+      TP00447           0.443485                      1059.25               469.76 At-Risk Newcomers        0
+      TP02113           0.745417                       621.59               463.34    Loyal Mid-tier        1
+sum of revenue at risk: INR 8,716.53; actually churned: 12 of 15

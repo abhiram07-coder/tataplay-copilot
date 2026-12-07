@@ -1,0 +1,67 @@
+=== Chunks (400/60)
+{'cancellation_policy.txt': 2, 'plan_change_policy.txt': 3, 'recharge_and_refund_policy.txt': 3, 'retention_offers_policy.txt': 3, 'technical_support_policy.txt': 2} total 13
+
+=== Retrieval evaluation
+answerable: top-3 file hits 12/12, top-1 file correct 12/12
+answerable top-1 similarity: 0.334 to 0.637 (mean 0.514)
+unanswerable top-1 similarity: [0.069, -0.047, 0.295, 0.304]
+keyword baseline top-1 correct: 9/12
+                                                                                  question                  expected_file                    top1_source  top1_similarity                   keyword_top1
+My top-up money was deducted but the recharge did not go through. When will I get it back? recharge_and_refund_policy.txt recharge_and_refund_policy.txt           0.6366        cancellation_policy.txt
+                I paid cash at a shop and need my money returned. How long does that take? recharge_and_refund_policy.txt recharge_and_refund_policy.txt           0.5745 recharge_and_refund_policy.txt
+                   I topped up the wrong customer ID by mistake. Can the payment be moved? recharge_and_refund_policy.txt recharge_and_refund_policy.txt           0.4385 recharge_and_refund_policy.txt
+                                 What happens if my automatic payment does not go through? recharge_and_refund_policy.txt recharge_and_refund_policy.txt           0.4531        cancellation_policy.txt
+                                                Can I switch to a cheaper pack right away?         plan_change_policy.txt         plan_change_policy.txt           0.4919    retention_offers_policy.txt
+                                          How many extra channel packs can I keep at once?         plan_change_policy.txt         plan_change_policy.txt           0.4072         plan_change_policy.txt
+                    What does it cost to get an HD capable box if I am on a Standard plan?         plan_change_policy.txt         plan_change_policy.txt           0.6169         plan_change_policy.txt
+                    Which discount does a long-term subscriber who is likely to leave get?    retention_offers_policy.txt    retention_offers_policy.txt           0.6119    retention_offers_policy.txt
+                                              Can a customer take two offers back to back?    retention_offers_policy.txt    retention_offers_policy.txt           0.4822    retention_offers_policy.txt
+                My picture keeps breaking up and freezing. What will the company do first?   technical_support_policy.txt   technical_support_policy.txt           0.3340   technical_support_policy.txt
+                                How soon does an engineer visit a Premium customer's home?   technical_support_policy.txt   technical_support_policy.txt           0.5398   technical_support_policy.txt
+           What is the fee for not sending the set top box back after closing the account?        cancellation_policy.txt        cancellation_policy.txt           0.5757        cancellation_policy.txt
+                                                      Who won the cricket world cup final?                                recharge_and_refund_policy.txt           0.0694        cancellation_policy.txt
+                                                Give me a recipe for paneer butter masala.                                        plan_change_policy.txt          -0.0466        cancellation_policy.txt
+                                                Does the company offer a student discount?                                   retention_offers_policy.txt           0.2954    retention_offers_policy.txt
+                                     Is international roaming available on the mobile app?                                        plan_change_policy.txt           0.3037        cancellation_policy.txt
+
+=== Threshold: lowest answerable 0.334, highest unanswerable 0.304 -> threshold 0.319 (window 0.030)
+400/60 expected fact in top-3 chunks: 12 / 12
+grounded answers containing the expected fact: 12 / 12
+unanswerable questions given the fallback: 4 / 4
+distinct ungrounded answers: 1 -> As of my last update, this is usually processed within 3 working days and the fee is typically INR 500.
+  Q: My top-up money was deducted but the recharge did not go through. When will I get it back?
+     A: If the amount is debited but the recharge fails, the amount is returned to the original payment method within 5 working days.
+  Q: I paid cash at a shop and need my money returned. How long does that take?
+     A: Refunds for cash recharges made at retail partners are paid to the subscriber's bank account after verification, within 10 working scriber's bank account after 
+  Q: I topped up the wrong customer ID by mistake. Can the payment be moved?
+     A: A recharge made on the wrong subscriber ID can be transferred to the correct ID only within 24 hours of the payment and only if the amount has not been used.
+  Q: What happens if my automatic payment does not go through?
+     A: Auto-renew failures are retried automatically twice, 24 hours apart, before the subscription is suspended.
+  Q: Can I switch to a cheaper pack right away?
+     A: A downgrade takes effect from the next billing cycle and can be requested only once in every 90 days.
+  Q: How many extra channel packs can I keep at once?
+     A: A subscriber can hold a maximum of 3 add-on packs at a time.
+  Q: What does it cost to get an HD capable box if I am on a Standard plan?
+     A: Moving from a standard definition plan to an HD plan needs an HD-capable set top box; the box swap is free for Premium plans and costs INR 250 for all other pla
+  Q: Which discount does a long-term subscriber who is likely to leave get?
+     A: A High risk subscriber with a tenure of 12 months or more is eligible for a loyalty discount of 15 percent on the next three recharges.
+  Q: Can a customer take two offers back to back?
+     A: A subscriber who accepted an offer in the last 180 days is not eligible for another one.
+  Q: My picture keeps breaking up and freezing. What will the company do first?
+     A: Signal loss and pixelation complaints are first handled by a remote refresh of the set top box, attempted within 2 hours of the call.
+  Q: How soon does an engineer visit a Premium customer's home?
+     A: If the problem continues, a technician visit is scheduled within 48 hours, or within 24 hours for Premium and Premium Plus subscribers.
+  Q: What is the fee for not sending the set top box back after closing the account?
+     A: The set top box must be returned within 15 days of closure, otherwise a non-return charge of INR 1,000 applies.
+  Q: Who won the cricket world cup final?
+     A: I don't have enough information to answer that.
+  Q: Give me a recipe for paneer butter masala.
+     A: I don't have enough information to answer that.
+  Q: Does the company offer a student discount?
+     A: I don't have enough information to answer that.
+  Q: Is international roaming available on the mobile app?
+     A: I don't have enough information to answer that.
+
+=== Chunk size 200/30 (12 answerable questions)
+chunks: 25
+expected fact in top-3 chunks: 11/12; grounded answers containing it: 8/12 (with the 400/60 rejection threshold applied as well: 8/12)

@@ -1,0 +1,7 @@
+(a) no Authorization header -> 401
+(a) wrong URL -> 404
+[llm_client] note: reply cut off at max_tokens=3 (finish_reason=length)
+(b) max_tokens=3 -> finish_reason='length', text='I am'
+(c) alone: I do not know your name.
+(c) with history: Your name is Asha.
+(d) 30 calls -> rate-limited and recovered: 3, total calls to post: 33
